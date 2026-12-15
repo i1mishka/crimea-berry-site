@@ -1,0 +1,74 @@
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+function ph(label,color,photo){
+ var inner=photo?'<img src="'+photo+'" alt="'+label+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+ :'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#berry" x="110" y="90" width="190" height="218" style="--b:'+color+'"/><use href="#berry" x="270" y="220" width="100" height="115" style="--b:'+color+'"/></svg>';
+ return inner+(photo?'':'<small>Место для фото: '+label+'</small>');}
+function varietyCard(i){var v=VARIETIES[i];return '<article class="card rv"><div class="ph" role="img" aria-label="'+v.name+'">'+ph(v.name,v.color,v.photo)+'</div><div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><p>'+v.text+'</p><button type="button" class="btn" data-order="'+i+'">Заказать</button></article>'}
+$("#vars").innerHTML='<div class="variety-group"><h3 class="variety-group-title">КСД <span>Короткого светового дня</span></h3><div class="variety-grid">'+[1,2,3].map(varietyCard).join("")+'</div></div><div class="variety-group"><h3 class="variety-group-title">НСД <span>Нейтрального светового дня</span></h3><div class="variety-grid">'+[0].map(varietyCard).join("")+'</div></div>';
+$("#ptable").innerHTML=VARIETIES.map(function(v,i){return '<tr><td>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></td><td>'+v.price+' ₽/шт.</td></tr>'}).join("");
+var GALLERY_PHOTOS=["images/photo-1.jpg","images/photo-2.jpg","images/photo-4.jpg","images/photo-7.jpg"];
+$("#gal").innerHTML=GALLERY.map(function(g,i){return '<div class="ph gallery-photo" role="img" aria-label="'+g+'"><img src="'+GALLERY_PHOTOS[i]+'" alt="'+g+'" loading="lazy"></div>'}).join("");
+/* contacts */
+$$("[data-link]").forEach(function(a){var t=a.dataset.link;a.href=t=="tel"?"tel:"+CONTACT.tel:"https://t.me/"+CONTACT.tg;if(t=="tg"){a.target="_blank";a.rel="noopener"}if(a.dataset.text)a.textContent=t=="tel"?CONTACT.phone:"@"+CONTACT.tg});
+$("#loc").textContent=CONTACT.location;
+/* contact links with phone and Telegram icons */
+$("footer .fphone").innerHTML='<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.7-3 2-3Z"/></svg><span>'+CONTACT.phone+'</span>';
+$("footer .ftg").innerHTML='<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="m9.7 13.3 5-5"/></svg><span>@'+CONTACT.tg+'</span>';
+/* header + menu */
+var hdr=$("#hdr"),nav=$("#nav"),bg=$("#burger");
+function onScroll(){hdr.classList.toggle("solid",scrollY>40);var a=$("#heroArt");if(a&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<1200)a.style.transform="translateY("+scrollY*.18+"px) rotate("+scrollY*.01+"deg)"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function par(){if(rm)return;$$("[data-par]").forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.translate="0 "+((r.top+r.height/2-innerHeight/2)*(+el.dataset.par))+"px"})}
+addEventListener("scroll",par,{passive:true});par();
+function toggle(o){nav.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""}
+bg.onclick=function(){toggle(!nav.classList.contains("open"))};
+$$("nav a").forEach(function(a){a.onclick=function(){toggle(false)}});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+$$(".rv").forEach(function(el){io.observe(el)});
+/* оформление заказа: форма → расчёт → Telegram */
+var dlg=$("#dlg"),ol=$("#ol"),Q=VARIETIES.map(function(){return 0n});
+ol.innerHTML=VARIETIES.map(function(v,i){return '<div class="orow" data-i="'+i+'"><div><b>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></b><span>'+v.price+' ₽ за штуку</span></div><div class="qty"><button type="button" data-d="-1" aria-label="Уменьшить: '+v.name+'">−</button><input type="text" min="0" value="0" inputmode="numeric" aria-label="Количество: '+v.name+'"><button type="button" data-d="1" aria-label="Увеличить: '+v.name+'">+</button></div><span class="lc"></span></div>'}).join("");
+function fmt(n){return n.toLocaleString("ru-RU")}
+function rub(n){return fmt(n)+" ₽"}
+function calc(){var n=0n,gross=0n;$$(".orow",ol).forEach(function(r,i){var v=VARIETIES[i],q=Q[i],inp=$("input",r),line=q*BigInt(v.price);n+=q;gross+=line;r.classList.toggle("on",q>0n);$(".lc",r).textContent=q>0n?fmt(q)+" шт. × "+v.price+" ₽ = "+rub(line):"Не выбрано";if(document.activeElement!==inp)inp.value=fmt(q)});var rate=n>=30000n?10n:(n>=10000n?5n:0n),discount=gross*rate/100n,s=gross-discount;$("#tq").textContent=fmt(n);$("#tp").textContent=rub(s);var dh=$("#discountHint");dh.hidden=!rate;dh.textContent=rate?"Оптовая скидка "+rate+"%: −"+rub(discount):"";$("#err").hidden=true;$("#hint").hidden=true;return{n:n,s:s,gross:gross,discount:discount,rate:rate}}
+ol.addEventListener("click",function(e){var b=e.target.closest("button[data-d]");if(!b)return;var i=+b.closest(".orow").dataset.i;Q[i]=b.dataset.d==="1"?Q[i]+1n:(Q[i]>0n?Q[i]-1n:0n);calc()});
+ol.addEventListener("input",function(e){var r=e.target.closest(".orow");if(!r)return;var raw=e.target.value.replace(/[\s\u00a0\u202f]/g,"");Q[+r.dataset.i]=/^\d+$/.test(raw)?BigInt(raw):0n;calc()});
+function openOrder(i){calc();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");document.body.style.overflow="hidden"}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-order]");if(!b)return;e.preventDefault();openOrder(b.dataset.order===""?-1:+b.dataset.order)});
+function mask(v){var d=v.replace(/\D/g,"");if(d[0]=="7"||d[0]=="8")d=d.slice(1);d=d.slice(0,10);if(!d)return"";var s="+7 ("+d.slice(0,3);if(d.length>3)s+=") "+d.slice(3,6);if(d.length>6)s+="-"+d.slice(6,8);if(d.length>8)s+="-"+d.slice(8,10);return s}
+$("#cn").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
+$("#cr").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
+$("#cr").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
+var crInput=$("#cr"),crOptions=$("#regionOptions"),regionNames=$$("#regions-ru option").map(function(o){return o.value});
+function showRegions(){var q=crInput.value.trim().toLocaleLowerCase("ru");if(!q){crOptions.hidden=true;return}var matches=regionNames.filter(function(n){return n.toLocaleLowerCase("ru").includes(q)}).slice(0,8);crOptions.innerHTML=matches.map(function(n){return '<button type="button" class="region-option" role="option">'+n+'</button>'}).join("");crOptions.hidden=!matches.length}
+crInput.addEventListener("input",showRegions);crInput.addEventListener("focus",showRegions);
+crOptions.addEventListener("click",function(e){var b=e.target.closest(".region-option");if(!b)return;crInput.value=b.textContent;crInput.dispatchEvent(new Event("input",{bubbles:true}));crOptions.hidden=true});
+document.addEventListener("click",function(e){if(!e.target.closest("#regionOptions")&&e.target!==crInput)crOptions.hidden=true});
+$("#cp").addEventListener("input",function(){this.value=mask(this.value);this.removeAttribute("aria-invalid")});
+$("#close").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",function(){document.body.style.overflow=""});
+$("#go").onclick=function(){var t=calc(),nm=$("#cn").value.trim(),ph=$("#cp").value,pd=ph.replace(/\D/g,""),region=$("#cr").value.trim();
+ function bad(m,el){$("#err").textContent=m;$("#err").hidden=false;if(el){el.setAttribute("aria-invalid","true");el.focus()}}
+ if(!t.n){bad("Выберите хотя бы один сорт: укажите количество больше нуля.");return}
+ if(t.n<54n){bad("Минимальный заказ — 54 шт. Увеличьте количество растений.");return}
+ if(nm.length<2){bad("Укажите ваше имя.",$("#cn"));return}
+ if(!/^7[2-9]\d{9}$/.test(pd)){bad("Введите номер телефона полностью: +7 и 10 цифр.",$("#cp"));return}
+ if(region.length<2){bad("Укажите ваш регион.",$("#cr"));return}
+ var L=VARIETIES.map(function(v,i){return Q[i]>0n?v.name+" — "+fmt(Q[i])+" шт. — "+rub(Q[i]*BigInt(v.price)):""}).filter(Boolean);
+ var msg="Здравствуйте! Хочу забронировать рассаду клубники.\n\nЗаказ:\n\n"+L.join("\n\n")+"\n\nКоличество: "+fmt(t.n)+" шт.\n\n"+(t.rate?"Сумма: "+rub(t.gross)+"\n\nОптовая скидка "+t.rate+"%: −"+rub(t.discount)+"\n\n":"")+"Итого: "+rub(t.s)+"\n\nРегион: "+region+"\n\n"+nm+"\n\n"+ph;
+ try{navigator.clipboard.writeText(msg).catch(function(){})}catch(x){}
+ $("#hint").hidden=false;
+ var u="https://t.me/"+CONTACT.tg+"?text="+encodeURIComponent(msg);if(!window.open(u,"_blank"))location.href=u};
+var hi=0,hb=$("#hpills");
+hb.innerHTML=VARIETIES.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v.name+'</button>'}).join("");
+function hs(i){hi=(i+VARIETIES.length)%VARIETIES.length;var v=VARIETIES[hi];$$("button",hb).forEach(function(b,j){b.setAttribute("aria-pressed",j==hi)});$("#hpr").textContent=v.price+" ₽/шт.";$("#hord").dataset.order=hi;var berry=$("#heroArt use");if(berry)berry.style.setProperty("--b",v.color)}
+$$("button",hb).forEach(function(b){b.onclick=function(){hs(+b.dataset.i)}});
+$("#hprev").onclick=function(){hs(hi-1)};$("#hnext").onclick=function(){hs(hi+1)};
+hs(0);
+var ll=CONTACT.lon+"%2C"+CONTACT.lat;
+$("#mOpen").href="https://yandex.ru/maps/?ll="+ll+"&z=12&pt="+ll+",pm2rdm";
+$("#mRoute").href="https://yandex.ru/maps/?rtext=~"+CONTACT.lat+"%2C"+CONTACT.lon+"&rtt=auto";
+$("#mG").href="https://www.google.com/maps/search/?api=1&query="+CONTACT.lat+","+CONTACT.lon;
