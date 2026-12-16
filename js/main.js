@@ -1,6 +1,7 @@
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
 function ph(label,color,photo){
- var inner=photo?'<img src="'+photo+'" alt="Рассада клубники сорта '+label+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+ var webp=photo&&photo.replace(/\.jpe?g$/i,".webp");
+ var inner=photo?'<picture style="position:absolute;inset:0;width:100%;height:100%"><source srcset="'+webp+'" type="image/webp"><img src="'+photo+'" alt="Рассада клубники сорта '+label+'" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture>'
  :'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#berry" x="110" y="90" width="190" height="218" style="--b:'+color+'"/><use href="#berry" x="270" y="220" width="100" height="115" style="--b:'+color+'"/></svg>';
  return inner+(photo?'':'<small>Место для фото: '+label+'</small>');}
 function varietyCard(i){var v=VARIETIES[i];return '<article class="card rv"><div class="ph" role="img" aria-label="Рассада клубники сорта '+v.name+'">'+ph(v.name,v.color,v.photo)+'</div><div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><p>'+v.text+'</p><div class="card-actions"><a class="btn ghost" href="/varieties/'+v.slug+'/">Подробнее</a><button type="button" class="btn" data-order="'+i+'">Заказать</button></div></article>'}
