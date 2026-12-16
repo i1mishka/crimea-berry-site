@@ -1,1 +1,16 @@
-# crimea-berry-site
+# CRIMEA BERRY
+
+Статический сайт без сборки. Откройте index.html или загрузите папку на любой хостинг.
+
+- `index.html` разметка
+- `css/style.css` стили и палитра (переменные в :root)
+- `js/config.js` контакты, сорта, цены, фото
+- `js/main.js` заказ, маска телефона, анимации, карта-ссылки
+- `images/` ваши фотографии
+
+Точные координаты хозяйства: `lat` и `lon` в config.js. На своём хостинге в блок #map можно добавить iframe Яндекс Карт.
+
+
+## SEO и домен
+
+Для GitHub Pages используется домен `stawberry.ru` (файл `CNAME`). Перед публикацией проверьте, что этот домен подключён в Settings → Pages и HTTPS включён. Файлы `robots.txt` и `sitemap.xml` должны быть опубликованы в корне сайта. После публикации добавьте `https://stawberry.ru/` в Яндекс Вебмастер и Google Search Console, подтвердите права и отправьте `https://stawberry.ru/sitemap.xml`.
