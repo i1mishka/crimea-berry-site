@@ -70,12 +70,6 @@ $("#go").onclick=function(){var t=calc(),nm=$("#cn").value.trim(),ph=$("#cp").va
  try{navigator.clipboard.writeText(msg).catch(function(){})}catch(x){}
  $("#hint").hidden=false;
  var u="https://t.me/"+CONTACT.tg+"?text="+encodeURIComponent(msg);if(!window.open(u,"_blank"))location.href=u};
-var hi=0,hb=$("#hpills");
-hb.innerHTML=VARIETIES.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v.name+'</button>'}).join("");
-function hs(i){hi=(i+VARIETIES.length)%VARIETIES.length;var v=VARIETIES[hi];$$("button",hb).forEach(function(b,j){b.setAttribute("aria-pressed",j==hi)});$("#hpr").textContent=v.price+" ₽/шт.";$("#hord").dataset.order=hi;var berry=$("#heroArt use");if(berry)berry.style.setProperty("--b",v.color)}
-$$("button",hb).forEach(function(b){b.onclick=function(){hs(+b.dataset.i)}});
-$("#hprev").onclick=function(){hs(hi-1)};$("#hnext").onclick=function(){hs(hi+1)};
-hs(0);
 var ll=CONTACT.lon+"%2C"+CONTACT.lat;
 $("#mOpen").href="https://yandex.ru/maps/?ll="+ll+"&z=12&pt="+ll+",pm2rdm";
 $("#mRoute").href="https://yandex.ru/maps/?rtext=~"+CONTACT.lat+"%2C"+CONTACT.lon+"&rtt=auto";
