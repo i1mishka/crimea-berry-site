@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://stawberry.ru/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://stawberry.ru/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/catalog/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/varieties/cabrillo/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/varieties/aprica/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/varieties/syria/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/varieties/clery/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/wholesale/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://stawberry.ru/delivery/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
