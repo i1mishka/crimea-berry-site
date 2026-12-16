@@ -23,9 +23,10 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <meta property="og:description" content="Купить саженцы клубники и рассаду из Крыма: каталог сортов Кабрилло, Априка, Сирия и Клери, цены за растение, описания и условия оптового заказа.">
 <meta property="og:url" content="https://stawberry.ru/catalog/">
 <link rel="icon" type="image/svg+xml" href="../images/strawberry-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="seo-page">
@@ -33,8 +34,17 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <main class="seo-main"><div class="wrap"><p class="seo-kicker">CRIMEA BERRY · Старый Крым</p><section class="seo-hero"><div><h1>Каталог саженцев клубники</h1><p class="seo-lead">Четыре сорта рассады с закрытой корневой системой. Выберите сорт, посмотрите описание и оформите заказ через форму на сайте.</p><a class="btn" href="/#order">Рассчитать заказ</a></div><img src="../images/photo-3.jpg" alt="Кассетная рассада клубники в теплице" fetchpriority="high"></section><section class="seo-content"><h2>Сорта в каталоге</h2><div class="seo-grid"><article class="seo-card"><img src="../images/cabrillo.jpg" alt="Рассада клубники сорта Кабрилло" loading="lazy"><div><span class="seo-tag">НСД</span><h3>Кабрилло</h3><p>НСД-сорт с продолжительным периодом плодоношения.</p><p class="seo-price">13 ₽ <small>/ шт.</small></p><a class="text-link" href="/varieties/cabrillo/">Описание сорта →</a></div></article><article class="seo-card"><img src="../images/aprica.jpg" alt="Рассада клубники сорта Априка" loading="lazy"><div><span class="seo-tag">КСД</span><h3>Априка</h3><p>Ранний КСД-сорт с крупными ягодами правильной формы.</p><p class="seo-price">10 ₽ <small>/ шт.</small></p><a class="text-link" href="/varieties/aprica/">Описание сорта →</a></div></article><article class="seo-card"><img src="../images/syria.jpg" alt="Рассада клубники сорта Сирия" loading="lazy"><div><span class="seo-tag">КСД</span><h3>Сирия</h3><p>КСД-сорт среднего срока созревания с плотной мякотью ягод.</p><p class="seo-price">10 ₽ <small>/ шт.</small></p><a class="text-link" href="/varieties/syria/">Описание сорта →</a></div></article><article class="seo-card"><img src="../images/clery.jpg" alt="Рассада клубники сорта Клери" loading="lazy"><div><span class="seo-tag">КСД</span><h3>Клери</h3><p>Ранний КСД-сорт с яркими ягодами и выраженным ароматом.</p><p class="seo-price">10 ₽ <small>/ шт.</small></p><a class="text-link" href="/varieties/clery/">Описание сорта →</a></div></article></div><p class="seo-note">Минимальный заказ — 54 растения. Оптовая скидка: 5% от 10 000 шт. и 10% от 30 000 шт. Доставка и её стоимость согласуются отдельно.</p><a class="btn" href="/#order">Оформить заказ</a></section></div></main>
 <footer class="seo-footer"><div class="wrap"><a href="../">CRIMEA BERRY</a><span>Рассада клубники из Крыма · Опт и розница</span><a href="../#contacts">Контакты</a></div></footer>
 <script src="../js/subpage.js" defer></script>
-<!-- Yandex Autoplacement 20673068 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20673068" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+<!-- Yandex Autoplacement 20673068: load after the initial page render -->
+<script>
+(function(){
+ function loadYandexAds(){
+  var context=document.createElement("script");context.src="https://yandex.ru/ads/system/context.js";context.async=true;
+  context.onload=function(){var loader=document.createElement("script");loader.src="https://yandex.ru/ads/system/ap-loader.js";loader.dataset.pageId="20673068";loader.async=true;document.head.appendChild(loader)};
+  document.head.appendChild(context);
+ }
+ function scheduleAds(){if("requestIdleCallback" in window){requestIdleCallback(loadYandexAds,{timeout:2500})}else{setTimeout(loadYandexAds,1200)}}
+ if(document.readyState==="complete"){setTimeout(scheduleAds,500)}else{window.addEventListener("load",function(){setTimeout(scheduleAds,500)},{once:true})}
+})();
+</script>
 </body>
 </html>

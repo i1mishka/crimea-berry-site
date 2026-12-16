@@ -23,9 +23,10 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <meta property="og:description" content="Доставка кассетной рассады клубники из Старого Крыма по регионам России. Упаковка с закрытой корневой системой; способ и стоимость отправки согласуются отдельно.">
 <meta property="og:url" content="https://stawberry.ru/delivery/">
 <link rel="icon" type="image/svg+xml" href="../images/strawberry-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="seo-page">
@@ -33,8 +34,17 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <main class="seo-main"><div class="wrap"><p class="seo-kicker">CRIMEA BERRY · Старый Крым</p><section class="seo-hero"><div><h1>Доставка рассады клубники</h1><p class="seo-lead">Отправляем кассетную рассаду из Старого Крыма. Способ и стоимость доставки подбираются отдельно под регион, количество растений и желаемые сроки.</p><a class="btn" href="/#order">Указать регион и количество</a></div><img src="../images/photo-1.jpg" alt="Рассада клубники с закрытой корневой системой" fetchpriority="high"></section><section class="seo-content"><h2>Как согласовать отправку</h2><ol class="seo-steps"><li><b>Выберите сорта и количество.</b> В форме заказа укажите нужные растения и общий объём.</li><li><b>Укажите регион.</b> Это поможет обсудить подходящий вариант доставки.</li><li><b>Согласуйте условия.</b> Стоимость и способ доставки обсуждаются отдельно до подтверждения заказа.</li></ol><h2>Упаковка рассады</h2><p>Рассада выращивается в кассетах с закрытой корневой системой. Перед отправкой заказ собирается и аккуратно упаковывается. Актуальные фото и видео партии можно запросить перед отгрузкой.</p><h2>География заказов</h2><p>Принимаем заявки из Крыма и регионов России. Возможность и сроки отправки зависят от направления, сезона и объёма — уточните их при оформлении.</p><a class="btn" href="/#order">Оформить заказ с регионом</a> <a class="text-link" href="/catalog/">Выбрать сорт →</a></section></div></main>
 <footer class="seo-footer"><div class="wrap"><a href="../">CRIMEA BERRY</a><span>Рассада клубники из Крыма · Опт и розница</span><a href="../#contacts">Контакты</a></div></footer>
 <script src="../js/subpage.js" defer></script>
-<!-- Yandex Autoplacement 20673068 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20673068" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+<!-- Yandex Autoplacement 20673068: load after the initial page render -->
+<script>
+(function(){
+ function loadYandexAds(){
+  var context=document.createElement("script");context.src="https://yandex.ru/ads/system/context.js";context.async=true;
+  context.onload=function(){var loader=document.createElement("script");loader.src="https://yandex.ru/ads/system/ap-loader.js";loader.dataset.pageId="20673068";loader.async=true;document.head.appendChild(loader)};
+  document.head.appendChild(context);
+ }
+ function scheduleAds(){if("requestIdleCallback" in window){requestIdleCallback(loadYandexAds,{timeout:2500})}else{setTimeout(loadYandexAds,1200)}}
+ if(document.readyState==="complete"){setTimeout(scheduleAds,500)}else{window.addEventListener("load",function(){setTimeout(scheduleAds,500)},{once:true})}
+})();
+</script>
 </body>
 </html>

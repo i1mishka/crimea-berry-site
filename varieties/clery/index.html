@@ -23,9 +23,10 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <meta property="og:description" content="Купить саженцы клубники Клери из Крыма: ранняя кассетная рассада КСД с закрытой корневой системой, описание сорта и цена 10 ₽ за растение.">
 <meta property="og:url" content="https://stawberry.ru/varieties/clery/">
 <link rel="icon" type="image/svg+xml" href="../../images/strawberry-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="preload" href="../../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body class="seo-page">
@@ -33,8 +34,17 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <main class="seo-main"><div class="wrap"><p class="seo-kicker">CRIMEA BERRY · Старый Крым</p><article class="seo-detail"><div class="seo-hero"><div><h1>Рассада клубники Клери</h1><span class="seo-tag">КСД — короткого светового дня</span><p class="seo-lead">Клери — ранний сорт короткого светового дня. Его ценят за ровные ярко-красные ягоды и выразительный аромат. Срок и объём урожая зависят от условий выращивания и ухода.</p><p class="seo-price">10 ₽ <small>за растение</small></p><a class="btn" href="/#order">Заказать Клери</a><a class="text-link back-link" href="/catalog/">← Все сорта</a></div><img src="../../images/clery.jpg" alt="Рассада клубники сорта Клери" fetchpriority="high"></div><section class="seo-content"><h2>О сорте Клери</h2><p>Клери — ранний сорт короткого светового дня. Его ценят за ровные ярко-красные ягоды и выразительный аромат. Срок и объём урожая зависят от условий выращивания и ухода.</p><p>Кассетная рассада с закрытой корневой системой — удобный вариант для высадки на дачном участке и в фермерском хозяйстве.</p><div class="seo-facts"><div><b>Тип рассады</b><span>Кассетная, закрытая корневая система</span></div><div><b>Цена</b><span>10 ₽ за растение</span></div><div><b>Минимальный заказ</b><span>54 растения</span></div></div><h2>Заказ и доставка</h2><p>CRIMEA BERRY выращивает рассаду в Старом Крыму. Доступны розничные и оптовые заказы. Доставка и её стоимость согласуются отдельно с учётом региона и объёма.</p><a class="btn" href="/#order">Указать количество и регион</a></section></article></div></main>
 <footer class="seo-footer"><div class="wrap"><a href="../../">CRIMEA BERRY</a><span>Рассада клубники из Крыма · Опт и розница</span><a href="../../#contacts">Контакты</a></div></footer>
 <script src="../../js/subpage.js" defer></script>
-<!-- Yandex Autoplacement 20673068 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20673068" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+<!-- Yandex Autoplacement 20673068: load after the initial page render -->
+<script>
+(function(){
+ function loadYandexAds(){
+  var context=document.createElement("script");context.src="https://yandex.ru/ads/system/context.js";context.async=true;
+  context.onload=function(){var loader=document.createElement("script");loader.src="https://yandex.ru/ads/system/ap-loader.js";loader.dataset.pageId="20673068";loader.async=true;document.head.appendChild(loader)};
+  document.head.appendChild(context);
+ }
+ function scheduleAds(){if("requestIdleCallback" in window){requestIdleCallback(loadYandexAds,{timeout:2500})}else{setTimeout(loadYandexAds,1200)}}
+ if(document.readyState==="complete"){setTimeout(scheduleAds,500)}else{window.addEventListener("load",function(){setTimeout(scheduleAds,500)},{once:true})}
+})();
+</script>
 </body>
 </html>

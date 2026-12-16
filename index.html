@@ -55,10 +55,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#142620">
 <link rel="icon" type="image/svg+xml" href="images/strawberry-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="images/hero-strawberries.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -193,8 +194,17 @@
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
-<!-- Yandex Autoplacement 20673068 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20673068" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+<!-- Yandex Autoplacement 20673068: load after the initial page render -->
+<script>
+(function(){
+ function loadYandexAds(){
+  var context=document.createElement("script");context.src="https://yandex.ru/ads/system/context.js";context.async=true;
+  context.onload=function(){var loader=document.createElement("script");loader.src="https://yandex.ru/ads/system/ap-loader.js";loader.dataset.pageId="20673068";loader.async=true;document.head.appendChild(loader)};
+  document.head.appendChild(context);
+ }
+ function scheduleAds(){if("requestIdleCallback" in window){requestIdleCallback(loadYandexAds,{timeout:2500})}else{setTimeout(loadYandexAds,1200)}}
+ if(document.readyState==="complete"){setTimeout(scheduleAds,500)}else{window.addEventListener("load",function(){setTimeout(scheduleAds,500)},{once:true})}
+})();
+</script>
 </body>
 </html>

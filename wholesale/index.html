@@ -23,9 +23,10 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <meta property="og:description" content="Рассада клубники оптом из Крыма для фермерских хозяйств и питомников: Кабрилло, Априка, Сирия и Клери, оптовые скидки от объёма и доставка по России.">
 <meta property="og:url" content="https://stawberry.ru/wholesale/">
 <link rel="icon" type="image/svg+xml" href="../images/strawberry-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="seo-page">
@@ -33,8 +34,17 @@ ym(115137697,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <main class="seo-main"><div class="wrap"><p class="seo-kicker">CRIMEA BERRY · Старый Крым</p><section class="seo-hero"><div><h1>Рассада клубники оптом</h1><p class="seo-lead">Продажа рассады клубники оптом для фермерских хозяйств, питомников и проектов. Объём и сроки крупной партии можно согласовать заранее.</p><a class="btn" href="/#order">Запросить расчёт</a></div><img src="../images/photo-3.jpg" alt="Кассетная рассада клубники для оптового заказа" fetchpriority="high"></section><section class="seo-content"><h2>Оптовые условия</h2><div class="seo-facts"><div><b>От 10 000 растений</b><span>Скидка 5%</span></div><div><b>От 30 000 растений</b><span>Скидка 10%</span></div><div><b>Минимальный заказ</b><span>54 растения</span></div></div><p>В каталоге представлены сорта Кабрилло, Априка, Сирия и Клери. Крупные партии доступны в наличии и под заказ. Для расчёта сообщите сорта, количество, регион и желаемые сроки.</p><h2>Для хозяйств и перепродавцов</h2><p>Поможем подобрать сорта и спланировать поставку под ваш проект. Перед отправкой можно запросить актуальные фотографии и видео партии. Рассада поставляется в кассетах с закрытой корневой системой.</p><h2>Доставка</h2><p>Стоимость и способ доставки обсуждаются отдельно. Подберём вариант с учётом объёма, адреса и сроков.</p><a class="btn" href="/#order">Оформить оптовый заказ</a> <a class="text-link" href="/catalog/">Посмотреть сорта →</a></section></div></main>
 <footer class="seo-footer"><div class="wrap"><a href="../">CRIMEA BERRY</a><span>Рассада клубники из Крыма · Опт и розница</span><a href="../#contacts">Контакты</a></div></footer>
 <script src="../js/subpage.js" defer></script>
-<!-- Yandex Autoplacement 20673068 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20673068" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+<!-- Yandex Autoplacement 20673068: load after the initial page render -->
+<script>
+(function(){
+ function loadYandexAds(){
+  var context=document.createElement("script");context.src="https://yandex.ru/ads/system/context.js";context.async=true;
+  context.onload=function(){var loader=document.createElement("script");loader.src="https://yandex.ru/ads/system/ap-loader.js";loader.dataset.pageId="20673068";loader.async=true;document.head.appendChild(loader)};
+  document.head.appendChild(context);
+ }
+ function scheduleAds(){if("requestIdleCallback" in window){requestIdleCallback(loadYandexAds,{timeout:2500})}else{setTimeout(loadYandexAds,1200)}}
+ if(document.readyState==="complete"){setTimeout(scheduleAds,500)}else{window.addEventListener("load",function(){setTimeout(scheduleAds,500)},{once:true})}
+})();
+</script>
 </body>
 </html>
