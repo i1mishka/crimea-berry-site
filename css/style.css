@@ -141,6 +141,7 @@ input,select{font:400 1rem var(--sans);min-height:48px;padding:0 14px;border:1.5
 .logo svg{transition:transform .5s}.logo:hover svg{transform:rotate(-12deg) scale(1.12)}
 footer a:not(.logo):not(.ftg){width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s,color .3s}footer a:not(.logo):not(.ftg):hover{background-size:100% 1px}
 footer a.ftg{display:inline-flex;margin-top:8px;padding:9px 20px;border-radius:99px;background:#A83F49;color:#fff;font-weight:700;transition:background .3s,transform .3s}footer a.ftg:hover{background:#8F3039;color:#fff;transform:translateY(-2px)}
+footer a.favito{display:inline-flex;align-items:center;width:max-content;margin-top:8px;padding:9px 20px;border:1px solid rgba(240,238,227,.24);border-radius:99px;background:rgba(255,255,255,.06);color:#F0EEE3;font-weight:700;transition:background .3s,transform .3s,border-color .3s}footer a.favito:hover{background:rgba(255,255,255,.12);border-color:rgba(240,238,227,.45);color:#fff;transform:translateY(-2px)}
 .fphone{font:700 1.4rem var(--serif);letter-spacing:.02em}
 .hero h1 em{transition:color .6s}.hero h1:hover em{color:var(--forest)}
 .ph{transition:box-shadow .6s}.ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
