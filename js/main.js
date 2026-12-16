@@ -1,9 +1,9 @@
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
 function ph(label,color,photo){
- var inner=photo?'<img src="'+photo+'" alt="'+label+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+ var inner=photo?'<img src="'+photo+'" alt="Рассада клубники сорта '+label+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
  :'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#berry" x="110" y="90" width="190" height="218" style="--b:'+color+'"/><use href="#berry" x="270" y="220" width="100" height="115" style="--b:'+color+'"/></svg>';
  return inner+(photo?'':'<small>Место для фото: '+label+'</small>');}
-function varietyCard(i){var v=VARIETIES[i];return '<article class="card rv"><div class="ph" role="img" aria-label="'+v.name+'">'+ph(v.name,v.color,v.photo)+'</div><div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><p>'+v.text+'</p><button type="button" class="btn" data-order="'+i+'">Заказать</button></article>'}
+function varietyCard(i){var v=VARIETIES[i];return '<article class="card rv"><div class="ph" role="img" aria-label="Рассада клубники сорта '+v.name+'">'+ph(v.name,v.color,v.photo)+'</div><div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><p>'+v.text+'</p><button type="button" class="btn" data-order="'+i+'">Заказать</button></article>'}
 $("#vars").innerHTML='<div class="variety-group"><h3 class="variety-group-title">КСД <span>Короткого светового дня</span></h3><div class="variety-grid">'+[1,2,3].map(varietyCard).join("")+'</div></div><div class="variety-group"><h3 class="variety-group-title">НСД <span>Нейтрального светового дня</span></h3><div class="variety-grid">'+[0].map(varietyCard).join("")+'</div></div>';
 $("#ptable").innerHTML=VARIETIES.map(function(v,i){return '<tr><td>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></td><td>'+v.price+' ₽/шт.</td></tr>'}).join("");
 var GALLERY_PHOTOS=["images/photo-1.jpg","images/photo-2.jpg","images/photo-4.jpg","images/photo-7.jpg"];
