@@ -1,14 +1,14 @@
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
 function ph(label,color,photo){
  var webp=photo&&photo.replace(/\.jpe?g$/i,".webp");
- var inner=photo?'<picture style="position:absolute;inset:0;width:100%;height:100%"><source srcset="'+webp+'" type="image/webp"><img src="'+photo+'" alt="Рассада клубники сорта '+label+'" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture>'
+ var inner=photo?'<picture style="position:absolute;inset:0;width:100%;height:100%"><source srcset="'+webp+'" type="image/webp"><img src="'+photo+'" alt="Рассада клубники сорта '+label+'" width="800" height="600" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture>'
  :'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#berry" x="110" y="90" width="190" height="218" style="--b:'+color+'"/><use href="#berry" x="270" y="220" width="100" height="115" style="--b:'+color+'"/></svg>';
  return inner+(photo?'':'<small>Место для фото: '+label+'</small>');}
 function varietyCard(i){var v=VARIETIES[i];return '<article class="card rv"><div class="ph" role="img" aria-label="Рассада клубники сорта '+v.name+'">'+ph(v.name,v.color,v.photo)+'</div><div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><p>'+v.text+'</p><div class="card-actions"><a class="btn ghost" href="/varieties/'+v.slug+'/">Подробнее</a><button type="button" class="btn" data-order="'+i+'">Заказать</button></div></article>'}
 $("#vars").innerHTML='<div class="variety-group"><h3 class="variety-group-title">КСД <span>Короткого светового дня</span></h3><div class="variety-grid">'+[1,2,3].map(varietyCard).join("")+'</div></div><div class="variety-group"><h3 class="variety-group-title">НСД <span>Нейтрального светового дня</span></h3><div class="variety-grid">'+[0].map(varietyCard).join("")+'</div></div>';
 $("#ptable").innerHTML=VARIETIES.map(function(v,i){return '<tr><td>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></td><td>'+v.price+' ₽/шт.</td></tr>'}).join("");
 var GALLERY_PHOTOS=["images/photo-1.jpg","images/photo-2.jpg","images/photo-4.jpg","images/photo-7.jpg"];
-$("#gal").innerHTML=GALLERY.map(function(g,i){return '<div class="ph gallery-photo" role="img" aria-label="'+g+'"><img src="'+GALLERY_PHOTOS[i]+'" alt="'+g+'" loading="lazy"></div>'}).join("");
+$("#gal").innerHTML=GALLERY.map(function(g,i){return '<div class="ph gallery-photo" role="img" aria-label="'+g+'"><img src="'+GALLERY_PHOTOS[i]+'" alt="'+g+'" width="960" height="640" loading="lazy" decoding="async"></div>'}).join("");
 /* contacts */
 $$("[data-link]").forEach(function(a){var t=a.dataset.link;a.href=t=="tel"?"tel:"+CONTACT.tel:"https://t.me/"+CONTACT.tg;if(t=="tg"){a.target="_blank";a.rel="noopener"}if(a.dataset.text)a.textContent=t=="tel"?CONTACT.phone:"@"+CONTACT.tg});
 $("#loc").textContent=CONTACT.location;
@@ -19,6 +19,9 @@ $("footer .ftg").innerHTML='<svg class="contact-icon" viewBox="0 0 24 24" aria-h
 var hdr=$("#hdr"),nav=$("#nav"),bg=$("#burger");
 function onScroll(){hdr.classList.toggle("solid",scrollY>40);var a=$("#heroArt");if(a&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<1200)a.style.transform="translateY("+scrollY*.18+"px) rotate("+scrollY*.01+"deg)"}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+var sectionNav=$$('nav a[href^="#"]'),sectionTargets=sectionNav.map(function(a){var id=a.getAttribute("href").slice(1);return id==="top"?$(".hero"):document.getElementById(id)}).filter(Boolean);
+function updateSectionNav(){var active=-1,limit=(hdr?hdr.offsetHeight:0)+48;sectionTargets.forEach(function(el,i){if(el.getBoundingClientRect().top<=limit)active=i});if(active<0&&sectionNav.length)active=0;sectionNav.forEach(function(a,i){if(i===active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
+addEventListener("scroll",updateSectionNav,{passive:true});addEventListener("resize",updateSectionNav);updateSectionNav();
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function par(){if(rm)return;$$("[data-par]").forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.translate="0 "+((r.top+r.height/2-innerHeight/2)*(+el.dataset.par))+"px"})}
 addEventListener("scroll",par,{passive:true});par();
@@ -40,7 +43,6 @@ function openOrder(i){calc();if(dlg.showModal)dlg.showModal();else dlg.setAttrib
 document.addEventListener("click",function(e){var b=e.target.closest("[data-order]");if(!b)return;e.preventDefault();openOrder(b.dataset.order===""?-1:+b.dataset.order)});
 function mask(v){var d=v.replace(/\D/g,"");if(d[0]=="7"||d[0]=="8")d=d.slice(1);d=d.slice(0,10);if(!d)return"";var s="+7 ("+d.slice(0,3);if(d.length>3)s+=") "+d.slice(3,6);if(d.length>6)s+="-"+d.slice(6,8);if(d.length>8)s+="-"+d.slice(8,10);return s}
 $("#cn").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
-$("#cr").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
 $("#cr").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
 var crInput=$("#cr"),crOptions=$("#regionOptions"),regionNames=$$("#regions-ru option").map(function(o){return o.value});
 function showRegions(){var q=crInput.value.trim().toLocaleLowerCase("ru");if(!q){crOptions.hidden=true;return}var matches=regionNames.filter(function(n){return n.toLocaleLowerCase("ru").includes(q)}).slice(0,8);crOptions.innerHTML=matches.map(function(n){return '<button type="button" class="region-option" role="option">'+n+'</button>'}).join("");crOptions.hidden=!matches.length}
