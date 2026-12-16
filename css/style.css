@@ -844,3 +844,5 @@ button,a{-webkit-tap-highlight-color:transparent}
  .variety-grid .card{scroll-snap-align:start}
 }
 @media(prefers-reduced-motion:reduce){.hero.dark .hero-photo{transform:none;filter:saturate(.9) brightness(.82)}}
+
+@media(max-width:900px){.sticky{display:none!important}#sorta{padding-bottom:clamp(48px,12vw,68px)}}
