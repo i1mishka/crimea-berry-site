@@ -536,3 +536,15 @@ dialog{overscroll-behavior:contain}
 @media(max-width:560px){.seo-page{padding-top:72px}.seo-page .seo-main{padding:22px 0 72px}.seo-page .wrap{width:calc(100% - 28px)}.seo-hero{padding:22px;border-radius:20px}.seo-hero h1{font-size:clamp(2.25rem,12vw,3.5rem)}.seo-card{grid-template-columns:1fr}.seo-card>img{height:220px;min-height:0}.seo-facts{grid-template-columns:1fr}.back-link{margin-left:0;display:block}.seo-footer .wrap{flex-direction:column}}
 .audience-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:18px}.audience-links a{color:inherit;text-decoration-color:rgba(240,104,97,.75);text-underline-offset:4px;font-weight:700}
 
+
+
+/* Home hero: keep heading inside the text column and away from the photo. */
+@media(min-width:901px){
+ .hero .wrap{padding-right:clamp(300px,34vw,470px)}
+ .hero h1{font-size:clamp(3rem,6.6vw,7.5rem);max-width:10ch;line-height:.98;overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:900px){
+ .hero h1{font-size:clamp(2.5rem,7.5vw,4.6rem);max-width:11ch;line-height:.98;overflow-wrap:normal;word-break:normal}
+ .hero-art{opacity:.34}
+}
+#order.final{background:linear-gradient(145deg,#193c32,#142822)!important;background-image:linear-gradient(145deg,#193c32,#142822)!important;background-color:#142822!important}
