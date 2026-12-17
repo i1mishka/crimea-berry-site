@@ -21,7 +21,7 @@ $("footer .fphone").innerHTML='<svg class="contact-icon" viewBox="0 0 24 24" ari
 $("footer .ftg").innerHTML='<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="m9.7 13.3 5-5"/></svg><span>@'+CONTACT.tg+'</span>';
 /* header + menu */
 var hdr=$("#hdr"),nav=$("#nav"),bg=$("#burger");
-function onScroll(){hdr.classList.toggle("solid",scrollY>40);var a=$("#heroArt");if(a&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<1200)a.style.transform="translateY("+scrollY*.18+"px) rotate("+scrollY*.01+"deg)"}
+function onScroll(){hdr.classList.toggle("solid",scrollY>40)}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 var sectionNav=$$('nav a[href^="#"]'),sectionTargets=sectionNav.map(function(a){var id=a.getAttribute("href").slice(1);return id==="top"?$(".hero"):document.getElementById(id)}).filter(Boolean);
 function updateSectionNav(){var active=-1,limit=(hdr?hdr.offsetHeight:0)+48;sectionTargets.forEach(function(el,i){if(el.getBoundingClientRect().top<=limit)active=i});if(active<0&&sectionNav.length)active=0;sectionNav.forEach(function(a,i){if(i===active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
@@ -31,6 +31,7 @@ function par(){if(rm)return;$$("[data-par]").forEach(function(el){var r=el.paren
 addEventListener("scroll",par,{passive:true});par();
 function toggle(o){nav.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Закрыть меню":"Открыть меню");document.body.style.overflow=o?"hidden":""}
 bg.onclick=function(){toggle(!nav.classList.contains("open"))};
+nav.addEventListener("click",function(e){if(e.target===nav)toggle(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){toggle(false);bg.focus()}});
 addEventListener("resize",function(){if(innerWidth>900&&nav.classList.contains("open"))toggle(false)});
 $$("nav a").forEach(function(a){a.onclick=function(){toggle(false)}});
