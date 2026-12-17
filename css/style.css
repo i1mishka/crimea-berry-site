@@ -1285,3 +1285,22 @@ button,a{-webkit-tap-highlight-color:transparent}
 .catalog-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .catalog-actions .btn{width:220px;min-height:54px;padding-inline:16px}
 @media(max-width:560px){.catalog-actions{display:grid;grid-template-columns:1fr}.catalog-actions .btn{width:100%}}
+
+/* Mobile: keep KSD and NSD product cards on the same roomy layout. */
+@media(max-width:700px){
+ #vars .variety-group:nth-child(n) .variety-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;overflow:visible!important;padding:4px 0!important;margin:0!important}
+ #vars .variety-group:nth-child(n) .variety-grid .card{width:100%!important;min-width:0!important;min-height:0!important;padding:14px!important;gap:12px!important;border-radius:20px}
+ #vars .variety-group:nth-child(n) .variety-grid .card .ph{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.28/1!important;margin:0!important;border-radius:15px}
+ #vars .variety-group:nth-child(n) .variety-grid .card .row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+ #vars .variety-group:nth-child(n) .variety-grid .card .row h3{font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.05}
+ #vars .variety-group:nth-child(n) .variety-grid .card .price{font-size:clamp(1.08rem,4.7vw,1.35rem);white-space:nowrap}
+ #vars .variety-group:nth-child(n) .variety-grid .card .price small{font-size:.72em}
+ #vars .variety-group:nth-child(n) .variety-grid .variety-type{min-height:0;margin-top:0;font-size:.92rem;line-height:1.35}
+ #vars .variety-group:nth-child(n) .variety-grid .card>p{display:block;-webkit-line-clamp:unset;overflow:visible;margin-top:0;font-size:clamp(1rem,4vw,1.1rem);line-height:1.55}
+ #vars .variety-group:nth-child(n) .variety-grid .card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;padding-top:6px}
+ #vars .variety-group:nth-child(n) .variety-grid .card-actions .btn{width:100%;min-width:0;min-height:46px;height:auto;max-height:none;padding:0 8px;font-size:.88rem;line-height:1.2;white-space:normal}
+}
+@media(max-width:380px){
+ #vars .variety-group:nth-child(n) .variety-grid .card{padding:11px!important}
+ #vars .variety-group:nth-child(n) .variety-grid .card-actions .btn{font-size:.82rem}
+}
