@@ -1,36 +1,54 @@
 (function () {
   var nav = document.getElementById("nav");
   var button = document.getElementById("burger");
-  function closeMenu() {
-    if (!nav || !button) return;
-    nav.classList.remove("open");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Открыть меню");
-    document.body.style.overflow = "";
+  var navPlaceholder = nav && document.createComment("mobile menu location");
+  if (nav && button && nav.parentNode) {
+    nav.parentNode.insertBefore(navPlaceholder, nav);
+    function restoreMenu() {
+      if (nav.parentNode === document.body && navPlaceholder.parentNode) {
+        nav.classList.remove("mobile-nav-portal");
+        navPlaceholder.parentNode.insertBefore(nav, navPlaceholder.nextSibling);
+      }
+    }
+    function closeMenu() {
+      nav.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Открыть меню");
+      document.body.classList.remove("mobile-menu-open");
+      document.body.style.overflow = "";
+      restoreMenu();
+    }
+    var currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    nav.querySelectorAll("a").forEach(function (link) {
+      var linkPath = new URL(link.href, window.location.href).pathname.replace(/\/+$/, "") || "/";
+      if (linkPath === currentPath) link.setAttribute("aria-current", "page");
+      link.addEventListener("click", closeMenu);
+    });
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      var isOpen = !nav.classList.contains("open");
+      if (isOpen && window.innerWidth <= 900 && nav.parentNode !== document.body) {
+        nav.classList.add("mobile-nav-portal");
+        document.body.appendChild(nav);
+      }
+      nav.classList.toggle("open", isOpen);
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+      document.body.classList.toggle("mobile-menu-open", isOpen);
+      document.body.style.overflow = isOpen ? "hidden" : "";
+      if (!isOpen) restoreMenu();
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target === nav) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) closeMenu();
+    });
+    window.addEventListener("pageshow", closeMenu);
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900 && nav.classList.contains("open")) closeMenu();
+    });
   }
-
-  if (nav && button) {
-  var currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  nav.querySelectorAll("a").forEach(function (link) {
-    var linkPath = new URL(link.href, window.location.href).pathname.replace(/\/+$/, "") || "/";
-    if (linkPath === currentPath) link.setAttribute("aria-current", "page");
-    link.addEventListener("click", closeMenu);
-  });
-
-  button.addEventListener("click", function () {
-    var isOpen = !nav.classList.contains("open");
-    nav.classList.toggle("open", isOpen);
-    button.setAttribute("aria-expanded", String(isOpen));
-    button.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
-    document.body.style.overflow = isOpen ? "hidden" : "";
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeMenu();
-  });
-  window.addEventListener("pageshow", closeMenu);
-  }
-
 
   function moveSeoPhoto(frame, step) {
     var slides = Array.prototype.slice.call(frame.querySelectorAll(".seo-photo"));
