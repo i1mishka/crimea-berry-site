@@ -1245,3 +1245,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* On iOS, backdrop-filter on the fixed header captures fixed descendants; keep the mobile menu fixed to the viewport after scroll. */
 @media(max-width:900px){header#hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* User supplied variety photography: show complete frames without the legacy crop. */
+#vars .variety-photo-slider .variety-slide{object-fit:contain;object-position:center;background:rgba(13,25,21,.34)}
+#vars .variety-photo-slider .variety-slide--plant{height:100%;object-position:center}
+.seo-page .seo-hero .seo-photo-switcher img.seo-photo,
+.seo-page .seo-card .seo-photo-switcher img.seo-photo{object-fit:contain}
+.seo-page .seo-hero .seo-photo-switcher img.seo-photo--seedling,
+.seo-page .seo-card .seo-photo-switcher img.seo-photo--seedling{height:100%;object-position:center}
+#gallery .gallery-caption{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 24px);padding:6px 10px;border:1px solid rgba(235,247,235,.22);border-radius:999px;background:rgba(13,25,21,.76);color:var(--milk);font:600 clamp(.65rem,1.5vw,.82rem)/1.2 var(--sans);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#gallery .gallery-zoom{z-index:2}
+@media(max-width:520px){#gallery .gallery-caption{left:7px;bottom:7px;max-width:calc(100% - 14px);padding:5px 8px;font-size:.64rem}}

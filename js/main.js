@@ -5,9 +5,8 @@ function ph(label,color,photo){
  :'<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#berry" x="110" y="90" width="190" height="218" style="--b:'+color+'"/><use href="#berry" x="270" y="220" width="100" height="115" style="--b:'+color+'"/></svg>';
  return inner+(photo?'':'<small>Место для фото: '+label+'</small>');}
 function varietySlider(v){
- var plant='<img class="variety-slide variety-slide--plant is-active" src="'+v.photo+'" alt="Рассада клубники сорта '+v.name+'" width="800" height="600" loading="lazy" decoding="async">';
- var fruit='<img class="variety-slide variety-slide--fruit" src="'+v.fruitPhoto+'" alt="Ягоды клубники сорта '+v.name+'" width="800" height="600" loading="lazy" decoding="async" aria-hidden="true">';
- return '<div class="ph variety-photo-slider" role="group" aria-label="Фото рассады и ягод сорта '+v.name+'" data-photo-index="0">'+plant+fruit+'<button type="button" class="variety-slide-arrow variety-slide-prev" data-photo-step="-1" aria-label="Предыдущее фото сорта '+v.name+'">‹</button><button type="button" class="variety-slide-arrow variety-slide-next" data-photo-step="1" aria-label="Следующее фото сорта '+v.name+'">›</button></div>';
+ var slides=v.photos.map(function(photo,i){var plant=photo.kind==="seedling";return '<img class="variety-slide '+(plant?'variety-slide--plant':'variety-slide--fruit')+(i===0?' is-active':'')+'" src="'+photo.src+'" alt="'+photo.alt+'" width="900" height="900" loading="lazy" decoding="async" aria-hidden="'+(i===0?'false':'true')+'">' }).join("");
+ return '<div class="ph variety-photo-slider" role="group" aria-label="Фото рассады и ягод сорта '+v.name+'" data-photo-index="0">'+slides+'<button type="button" class="variety-slide-arrow variety-slide-prev" data-photo-step="-1" aria-label="Предыдущее фото сорта '+v.name+'">‹</button><button type="button" class="variety-slide-arrow variety-slide-next" data-photo-step="1" aria-label="Следующее фото сорта '+v.name+'">›</button></div>';
 }
 function varietyCard(i){var v=VARIETIES[i],type=i===0?"НСД":"КСД";return '<article class="card rv">'+varietySlider(v)+'<div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><span class="variety-type">'+type+' · '+(type==="НСД"?"нейтрального дня":"короткого дня")+'</span><p>'+v.text+'</p><div class="card-actions"><a class="btn ghost" href="/varieties/'+v.slug+'/">Подробнее</a><button type="button" class="btn" data-order="'+i+'">Заказать</button></div></article>'}
 function varietyGroup(title,subtitle,indices){return '<div class="variety-group" role="group" aria-label="'+title+' сорта клубники"><div class="variety-heading"><h3 class="variety-group-title">'+title+' <span>'+subtitle+'</span></h3></div><div class="variety-grid">'+indices.map(varietyCard).join("")+'</div></div>'}
@@ -15,14 +14,13 @@ $("#vars").innerHTML=varietyGroup("КСД","Короткого световог�
 $("#vars").addEventListener("click",function(e){
  var arrow=e.target.closest("[data-photo-step]");if(!arrow)return;
  var frame=arrow.closest(".variety-photo-slider");if(!frame)return;
- var next=(Number(frame.dataset.photoIndex)+Number(arrow.dataset.photoStep)+2)%2;
- var slides=$$(".variety-slide",frame);
+ var slides=$(".variety-slide",frame);
+ var next=(Number(frame.dataset.photoIndex)+Number(arrow.dataset.photoStep)+slides.length)%slides.length;
  slides.forEach(function(slide,index){var active=index===next;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",active?"false":"true")});
  frame.dataset.photoIndex=String(next);
 });
 $("#ptable").innerHTML=VARIETIES.map(function(v,i){return '<tr><td>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></td><td>'+v.price+' ₽/шт.</td></tr>'}).join("");
-var GALLERY_PHOTOS=["images/photo-1.jpg","images/photo-2.jpg","images/photo-4.jpg","images/photo-7.jpg"];
-$("#gal").innerHTML=GALLERY.map(function(g,i){return '<button type="button" class="ph gallery-photo" aria-label="Открыть фото: '+g+'"><img src="'+GALLERY_PHOTOS[i]+'" alt="'+g+'" width="960" height="640" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">Увеличить ↗</span></button>'}).join("");
+$("#gal").innerHTML=GALLERY.map(function(g){return '<button type="button" class="ph gallery-photo" aria-label="Открыть фото: '+g.title+'"><img src="'+g.photo+'" alt="'+g.title+'" width="900" height="900" loading="lazy" decoding="async"><span class="gallery-caption">'+g.title+'</span><span class="gallery-zoom" aria-hidden="true">Увеличить ↗</span></button>'}).join("");
 var galleryDialog=document.createElement("dialog");galleryDialog.className="gallery-lightbox";galleryDialog.setAttribute("aria-label","Просмотр фотографии");galleryDialog.innerHTML='<button type="button" class="gallery-lightbox-close" aria-label="Закрыть фото">×</button><img alt=""><p></p>';document.body.appendChild(galleryDialog);
 $("#gal").addEventListener("click",function(e){var item=e.target.closest(".gallery-photo");if(!item)return;var pic=$("img",item),large=$("img",galleryDialog);large.src=pic.currentSrc||pic.src;large.alt=pic.alt;$("p",galleryDialog).textContent=pic.alt;if(galleryDialog.showModal)galleryDialog.showModal();else galleryDialog.setAttribute("open","")});
 $(".gallery-lightbox-close").addEventListener("click",function(){galleryDialog.close()});galleryDialog.addEventListener("click",function(e){if(e.target===galleryDialog)galleryDialog.close()});
