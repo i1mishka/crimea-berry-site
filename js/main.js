@@ -57,8 +57,17 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classLi
 addEventListener("resize",function(){if(innerWidth>900&&nav.classList.contains("open"))toggle(false)});
 $$("nav a").forEach(function(a){a.onclick=function(){toggle(false)}});
 /* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
-$$(".rv").forEach(function(el){io.observe(el)});
+var revealTargets=$(".rv");
+function revealVisible(){var viewHeight=window.innerHeight||document.documentElement.clientHeight;$(".rv:not(.in)").forEach(function(el){var box=el.getBoundingClientRect();if(box.bottom>0&&box.top<viewHeight)el.classList.add("in")})}
+if(typeof window.IntersectionObserver==="function"){
+ try{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0,rootMargin:"80px 0px"});
+  revealTargets.forEach(function(el){io.observe(el)});
+  document.documentElement.classList.add("reveal-ready");
+  window.addEventListener("scroll",revealVisible,{passive:true});
+  window.setTimeout(revealVisible,1200);
+ }catch(revealError){revealTargets.forEach(function(el){el.classList.add("in")})}
+}else{revealTargets.forEach(function(el){el.classList.add("in")})}
 /* оформление заказа: форма → расчёт → Telegram */
 var dlg=$("#dlg"),ol=$("#ol"),Q=VARIETIES.map(function(){return 0n});
 ol.innerHTML=VARIETIES.map(function(v,i){return '<div class="orow" data-i="'+i+'"><div><b>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></b><span>'+v.price+' ₽ за штуку</span></div><div class="qty"><button type="button" data-d="-1" aria-label="Уменьшить: '+v.name+'">−</button><input type="text" min="0" value="0" inputmode="numeric" aria-label="Количество: '+v.name+'"><button type="button" data-d="1" aria-label="Увеличить: '+v.name+'">+</button></div><span class="lc"></span></div>'}).join("");
