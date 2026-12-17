@@ -1198,3 +1198,47 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  #vars .variety-photo-slider .variety-slide,#vars .variety-photo-slider .variety-slide-arrow{transition:none!important}
 }
+
+
+/* Large, consistent seedling/berry photo cards across the home and SEO pages */
+#vars .variety-photo-slider{aspect-ratio:1.28/1;min-height:0;height:auto;border-radius:16px}
+#vars .variety-photo-slider .variety-slide--plant{height:118%;object-position:center top}
+.seo-photo-switcher{position:relative;display:block;width:100%;height:auto;min-width:0;aspect-ratio:1.28/1;overflow:hidden;border:1px solid rgba(235,247,235,.16);border-radius:18px;background:rgba(235,247,235,.06);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.seo-photo-switcher .seo-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;visibility:hidden;z-index:0;transition:opacity .28s ease,visibility .28s ease}
+.seo-photo-switcher .seo-photo.is-active{opacity:1;visibility:visible;z-index:1}
+.seo-photo-switcher .seo-photo--seedling{height:118%;object-position:center top}
+.seo-photo-arrow{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;border:1px solid rgba(245,248,237,.72);border-radius:50%;background:rgba(13,27,22,.58);color:#fff;font:500 1.55rem/1 var(--sans);cursor:pointer;transform:translateY(-50%);box-shadow:0 4px 14px rgba(0,0,0,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.seo-photo-prev{left:12px}.seo-photo-next{right:12px}
+.seo-photo-arrow:hover{background:rgba(168,63,73,.92);border-color:#fff;transform:translateY(-50%) scale(1.05)}
+.seo-hero .seo-photo-switcher{height:clamp(300px,38vw,470px);aspect-ratio:auto}
+.seo-card .seo-photo-switcher{aspect-ratio:1.28/1;min-height:0;height:auto}
+@media(max-width:700px){
+ #vars .variety-group:first-child .variety-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;overflow:visible!important;padding:4px 0!important;margin:0!important}
+ #vars .variety-group:first-child .variety-grid .card{width:100%!important;min-width:0!important;min-height:0!important;padding:14px!important;gap:12px!important;border-radius:20px}
+ #vars .variety-group:first-child .variety-grid .card .ph{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.28/1!important;margin:0!important;border-radius:15px}
+ #vars .variety-group:first-child .variety-grid .card .row{flex-direction:row;align-items:center;justify-content:space-between;margin-top:8px}
+ #vars .variety-group:first-child .variety-grid .card .row h3{font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.05}
+ #vars .variety-group:first-child .variety-grid .card .price{font-size:clamp(1.08rem,4.7vw,1.35rem)}
+ #vars .variety-group:first-child .variety-grid .variety-type{font-size:.92rem;line-height:1.35}
+ #vars .variety-group:first-child .variety-grid .card>p{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:clamp(1rem,4vw,1.1rem);line-height:1.55}
+ #vars .variety-group:first-child .variety-grid .card-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;padding-top:6px}
+ #vars .variety-group:first-child .variety-grid .card-actions .btn{min-height:46px;height:auto;max-height:none;font-size:.88rem;white-space:normal}
+ .seo-page .seo-hero .seo-photo-switcher{height:clamp(270px,78vw,390px);min-height:0;aspect-ratio:auto}
+ .seo-grid .seo-card{grid-template-columns:minmax(0,1fr);gap:14px}
+ .seo-grid .seo-card .seo-photo-switcher{width:100%;aspect-ratio:1.28/1;height:auto}
+ .seo-photo-arrow{width:40px;height:40px;min-height:40px}
+}
+@media(max-width:380px){
+ #vars .variety-group:first-child .variety-grid .card{padding:11px!important}
+ #vars .variety-group:first-child .variety-grid .card-actions .btn{font-size:.82rem}
+ .seo-photo-arrow{width:36px;height:36px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .seo-photo-switcher .seo-photo,.seo-photo-arrow{transition:none!important}
+}
+
+/* Keep switched images inside the shared photo frame despite generic SEO image rules. */
+.seo-page .seo-hero .seo-photo-switcher img.seo-photo,
+.seo-page .seo-card .seo-photo-switcher img.seo-photo{position:absolute;inset:0;width:100%;max-width:none;height:100%;max-height:none;object-fit:cover}
+.seo-page .seo-hero .seo-photo-switcher img.seo-photo--seedling,
+.seo-page .seo-card .seo-photo-switcher img.seo-photo--seedling{height:118%;object-position:center top}
