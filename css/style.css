@@ -1279,3 +1279,9 @@ button,a{-webkit-tap-highlight-color:transparent}
  body > #nav.mobile-nav-portal a[aria-current]{color:#ff8177;border-color:rgba(255,117,109,.52);background:rgba(201,50,54,.14)}
  header#hdr{transform:none!important;filter:none!important;perspective:none!important;contain:none!important}
 }
+
+/* Catalog call-to-action buttons share one size; the supplied banner keeps its full 16:9 composition. */
+.seo-page .seo-hero>img.catalog-banner{height:auto;max-height:440px;aspect-ratio:16/9;object-fit:contain;object-position:center;background:rgba(15,28,23,.28)}
+.catalog-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.catalog-actions .btn{width:220px;min-height:54px;padding-inline:16px}
+@media(max-width:560px){.catalog-actions{display:grid;grid-template-columns:1fr}.catalog-actions .btn{width:100%}}
