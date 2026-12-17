@@ -167,6 +167,18 @@ var GALLERY=[
     "photo": "images/recent/clery-seedling-02.webp"
   },
   {
+    "title": "Рассада в кассетах — теплица 1",
+    "photo": "images/recent/farm-seedlings-01.jpg"
+  },
+  {
+    "title": "Рассада клубники — теплица 2",
+    "photo": "images/recent/farm-seedlings-02.jpg"
+  },
+  {
+    "title": "Саженцы в кассетах — подготовка к посадке",
+    "photo": "images/recent/farm-seedlings-03.jpg"
+  },
+  {
     "title": "Кабрилло — ягоды 1",
     "photo": "images/recent/cabrillo-berry-01.webp"
   },
@@ -201,10 +213,5 @@ var GALLERY=[
   {
     "title": "Клери — ягоды 2",
     "photo": "images/recent/clery-berry-02.jpg"
-  },
-  {
-    "title": "Клубника — урожай разных сортов",
-    "photo": "images/recent/berries-assorted.webp"
-  }
-];
+  }];
 /* ========================================================= */

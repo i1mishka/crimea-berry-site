@@ -32,20 +32,43 @@
   }
 
 
-  document.addEventListener("click", function (event) {
-    var arrow = event.target.closest("[data-photo-step]");
-    if (!arrow) return;
-    var frame = arrow.closest("[data-photo-switcher]");
-    if (!frame) return;
+  function moveSeoPhoto(frame, step) {
     var slides = Array.prototype.slice.call(frame.querySelectorAll(".seo-photo"));
-    var current = Number(frame.getAttribute("data-photo-index")) || 0;
-    var step = Number(arrow.getAttribute("data-photo-step")) || 1;
-    var next = (current + step + slides.length) % slides.length;
+    var length = slides.length;
+    if (length < 2) return;
+    var current = parseInt(frame.getAttribute("data-photo-index"), 10);
+    if (!isFinite(current)) current = 0;
+    var next = ((current + step) % length + length) % length;
     slides.forEach(function (slide, index) {
       var active = index === next;
       slide.classList.toggle("is-active", active);
       slide.setAttribute("aria-hidden", active ? "false" : "true");
     });
     frame.setAttribute("data-photo-index", String(next));
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target && event.target.closest ? event.target : event.target && event.target.parentElement;
+    var arrow = target && target.closest ? target.closest("[data-photo-step]") : null;
+    if (!arrow) return;
+    var frame = arrow.closest("[data-photo-switcher]");
+    if (!frame) return;
+    event.preventDefault();
+    moveSeoPhoto(frame, Number(arrow.getAttribute("data-photo-step")) || 1);
+  });
+
+  document.querySelectorAll("[data-photo-switcher]").forEach(function (frame) {
+    var startX = 0, startY = 0;
+    frame.addEventListener("touchstart", function (event) {
+      if (!event.changedTouches.length) return;
+      startX = event.changedTouches[0].clientX;
+      startY = event.changedTouches[0].clientY;
+    }, { passive: true });
+    frame.addEventListener("touchend", function (event) {
+      if (!event.changedTouches.length) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) moveSeoPhoto(frame, dx < 0 ? 1 : -1);
+    }, { passive: true });
   });
 })();

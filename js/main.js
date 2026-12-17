@@ -11,13 +11,23 @@ function varietySlider(v){
 function varietyCard(i){var v=VARIETIES[i],type=i===0?"НСД":"КСД";return '<article class="card rv">'+varietySlider(v)+'<div class="row"><h3>'+v.name+'</h3><span class="price">'+v.price+' ₽ <small>/шт.</small></span></div><span class="variety-type">'+type+' · '+(type==="НСД"?"нейтрального дня":"короткого дня")+'</span><p>'+v.text+'</p><div class="card-actions"><a class="btn ghost" href="/varieties/'+v.slug+'/">Подробнее</a><button type="button" class="btn" data-order="'+i+'">Заказать</button></div></article>'}
 function varietyGroup(title,subtitle,indices){return '<div class="variety-group" role="group" aria-label="'+title+' сорта клубники"><div class="variety-heading"><h3 class="variety-group-title">'+title+' <span>'+subtitle+'</span></h3></div><div class="variety-grid">'+indices.map(varietyCard).join("")+'</div></div>'}
 $("#vars").innerHTML=varietyGroup("КСД","Короткого светового дня",[1,2,3])+varietyGroup("НСД","Нейтрального светового дня",[0]);
-$("#vars").addEventListener("click",function(e){
- var arrow=e.target.closest("[data-photo-step]");if(!arrow)return;
- var frame=arrow.closest(".variety-photo-slider");if(!frame)return;
- var slides=$(".variety-slide",frame);
- var next=(Number(frame.dataset.photoIndex)+Number(arrow.dataset.photoStep)+slides.length)%slides.length;
+function moveVarietyPhoto(frame,step){
+ var slides=Array.prototype.slice.call(frame.querySelectorAll(".variety-slide")),length=slides.length;if(length<2)return;
+ var current=parseInt(frame.getAttribute("data-photo-index"),10);if(!isFinite(current))current=0;
+ var next=((current+step)%length+length)%length;
  slides.forEach(function(slide,index){var active=index===next;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",active?"false":"true")});
- frame.dataset.photoIndex=String(next);
+ frame.setAttribute("data-photo-index",String(next));
+}
+$("#vars").addEventListener("click",function(e){
+ var target=e.target&&e.target.closest?e.target:e.target&&e.target.parentElement;
+ var arrow=target&&target.closest?target.closest("[data-photo-step]"):null;if(!arrow)return;
+ var frame=arrow.closest(".variety-photo-slider");if(!frame)return;
+ e.preventDefault();moveVarietyPhoto(frame,Number(arrow.getAttribute("data-photo-step"))||1);
+});
+$(".variety-photo-slider",$("#vars")).forEach(function(frame){
+ var startX=0,startY=0;
+ frame.addEventListener("touchstart",function(e){if(!e.changedTouches.length)return;startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+ frame.addEventListener("touchend",function(e){if(!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2)moveVarietyPhoto(frame,dx<0?1:-1)},{passive:true});
 });
 $("#ptable").innerHTML=VARIETIES.map(function(v,i){return '<tr><td>'+v.name+' <small class="ptype">'+(i===0?'НСД':'КСД')+'</small></td><td>'+v.price+' ₽/шт.</td></tr>'}).join("");
 $("#gal").innerHTML=GALLERY.map(function(g){return '<button type="button" class="ph gallery-photo" aria-label="Открыть фото: '+g.title+'"><img src="'+g.photo+'" alt="'+g.title+'" width="900" height="900" loading="lazy" decoding="async"><span class="gallery-caption">'+g.title+'</span><span class="gallery-zoom" aria-hidden="true">Увеличить ↗</span></button>'}).join("");
