@@ -1256,3 +1256,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 #gallery .gallery-caption{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 24px);padding:6px 10px;border:1px solid rgba(235,247,235,.22);border-radius:999px;background:rgba(13,25,21,.76);color:var(--milk);font:600 clamp(.65rem,1.5vw,.82rem)/1.2 var(--sans);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #gallery .gallery-zoom{z-index:2}
 @media(max-width:520px){#gallery .gallery-caption{left:7px;bottom:7px;max-width:calc(100% - 14px);padding:5px 8px;font-size:.64rem}}
+
+/* Keep the brand name together on its own line in the home hero. */
+.hero.dark h1 em{display:block;width:max-content;max-width:100%;white-space:nowrap;font-size:clamp(.82em,8vw,1em)}
