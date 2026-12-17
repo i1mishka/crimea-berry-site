@@ -1242,3 +1242,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 .seo-page .seo-card .seo-photo-switcher img.seo-photo{position:absolute;inset:0;width:100%;max-width:none;height:100%;max-height:none;object-fit:cover}
 .seo-page .seo-hero .seo-photo-switcher img.seo-photo--seedling,
 .seo-page .seo-card .seo-photo-switcher img.seo-photo--seedling{height:118%;object-position:center top}
+
+/* On iOS, backdrop-filter on the fixed header captures fixed descendants; keep the mobile menu fixed to the viewport after scroll. */
+@media(max-width:900px){header#hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none}}
